@@ -123,6 +123,7 @@ class _UlendoWebViewState extends State<UlendoWebView> {
         onPageStarted: (_) => setState(() => _isLoading = true),
         onPageFinished: (url) async {
           setState(() => _isLoading = false);
+          await Future.delayed(const Duration(milliseconds: 800));
           await _injectStoredIdentity();
         },
         onWebResourceError: (e) => debugPrint('WebView error: ${e.description}'),
